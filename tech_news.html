@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 話題のテック記事ランキング</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .articles-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .article-rank {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .article-rank.gold {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+        }
+        
+        .article-rank.silver {
+            background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+        }
+        
+        .article-rank.bronze {
+            background: linear-gradient(135deg, #cd7f32, #e8a87c);
+        }
+        
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .source-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+        }
+        
+        .score {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        .article-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            color: #2c3e50;
+        }
+        
+        .article-link {
+            color: #3498db;
+            text-decoration: none;
+            word-break: break-all;
+            font-size: 0.9em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .article-link:hover {
+            text-decoration: underline;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .tag {
+            background: #f0f0f0;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            color: #666;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .article-card {
+                padding: 20px;
+            }
+            
+            .article-title {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 話題のテック記事ランキング</h1>
+            <div class="subtitle">最新のトレンド記事をチェック</div>
+            <div class="stats">
+                <div class="stat-item">Qiita: 15件</div>
+                <div class="stat-item">Hacker News: 15件</div>
+                <div class="stat-item">Zenn: 15件</div>
+            </div>
+            <div class="stat-item" style="margin-top: 10px;">取得日時: 2026年01月22日 03:54:10</div>
+        </header>
+        
+        <div class="articles-grid">
+            <div class="article-card">
+                <div class="article-rank gold">1</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 525</span>
+                </div>
+                <div class="article-title">Show HN: ChartGPU – WebGPU-powered charting library (1M points at 60fps)</div>
+                <a href="https://github.com/ChartGPU/ChartGPU" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://github.com/ChartGPU/ChartGPU
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank silver">2</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 347</span>
+                </div>
+                <div class="article-title">Claude's new constitution</div>
+                <a href="https://www.anthropic.com/news/claude-new-constitution" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://www.anthropic.com/news/claude-new-constitution
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank bronze">3</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 322</span>
+                </div>
+                <div class="article-title">【2026年最新】Claude Code作者が実践する「超並列駆動」開発術がエンジニアの常識を破壊していた</div>
+                <a href="https://qiita.com/ot12/items/66e7c07c459e3bb7082d" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/ot12/items/66e7c07c459e3bb7082d
+                </a>
+                <div class="tags">
+                    <span class="tag">#ポエム</span>
+                    <span class="tag">#AI</span>
+                    <span class="tag">#生成AI</span>
+                    <span class="tag">#ClaudeCode</span>
+                    <span class="tag">#バイブコーディング</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">4</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 312</span>
+                </div>
+                <div class="article-title">Skip is now free and open source</div>
+                <a href="https://skip.dev/blog/skip-is-free/" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://skip.dev/blog/skip-is-free/
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">5</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 289</span>
+                </div>
+                <div class="article-title">Internet voting is insecure and should not be used in public elections</div>
+                <a href="https://blog.citp.princeton.edu/2026/01/16/internet-voting-is-insecure-and-should-not-be-used-in-public-elections/" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://blog.citp.princeton.edu/2026/01/16/internet-voting-is-insecure-and-should-not-be-used-in-public-elections/
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">6</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 120</span>
+                </div>
+                <div class="article-title">Show HN: Rails UI</div>
+                <a href="https://railsui.com/" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://railsui.com/
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">7</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 110</span>
+                </div>
+                <div class="article-title">Convert potentially dangerous PDFs to safe PDFs</div>
+                <a href="https://github.com/freedomofpress/dangerzone" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://github.com/freedomofpress/dangerzone
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">8</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 106</span>
+                </div>
+                <div class="article-title">先輩に言われた「それ、前教えたじゃん！」。それでもあなたは悪くない。【前編】</div>
+                <a href="https://qiita.com/hitomin_poke/items/f5e8cb0c1b2e1145e852" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/hitomin_poke/items/f5e8cb0c1b2e1145e852
+                </a>
+                <div class="tags">
+                    <span class="tag">#教育</span>
+                    <span class="tag">#心理学</span>
+                    <span class="tag">#新人エンジニア</span>
+                    <span class="tag">#認知科学</span>
+                    <span class="tag">#エンジニアの成長</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">9</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 97</span>
+                </div>
+                <div class="article-title">『単体テストの考え方/使い方』が良すぎた</div>
+                <a href="https://qiita.com/ikenohotori/items/e88aabbdfa8ddd94810a" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/ikenohotori/items/e88aabbdfa8ddd94810a
+                </a>
+                <div class="tags">
+                    <span class="tag">#単体テスト</span>
+                    <span class="tag">#単体テストの考え方使い方</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">10</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 89</span>
+                </div>
+                <div class="article-title">Show HN: TerabyteDeals – Compare storage prices by $/TB</div>
+                <a href="https://terabytedeals.com" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://terabytedeals.com
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">11</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 87</span>
+                </div>
+                <div class="article-title">Show HN: RatatuiRuby wraps Rust Ratatui as a RubyGem – TUIs with the joy of Ruby</div>
+                <a href="https://www.ratatui-ruby.dev/" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://www.ratatui-ruby.dev/
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">12</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 86</span>
+                </div>
+                <div class="article-title">Letting Claude play text adventures</div>
+                <a href="https://borretti.me/article/letting-claude-play-text-adventures" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://borretti.me/article/letting-claude-play-text-adventures
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">13</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 79</span>
+                </div>
+                <div class="article-title">TrustTunnel: AdGuard VPN protocol goes open-source</div>
+                <a href="https://adguard-vpn.com/en/blog/adguard-vpn-protocol-goes-open-source-meet-trusttunnel.html" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://adguard-vpn.com/en/blog/adguard-vpn-protocol-goes-open-source-meet-trusttunnel.html
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">14</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 60</span>
+                </div>
+                <div class="article-title">Tell HN: 2 years building a kids audio app as a solo dev – lessons learned</div>
+                <a href="https://news.ycombinator.com/item?id=46705676" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://news.ycombinator.com/item?id=46705676
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">15</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 59</span>
+                </div>
+                <div class="article-title">Golfing APL/K in 90 Lines of Python</div>
+                <a href="https://aljamal.substack.com/p/golfing-aplk-in-90-lines-of-python" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://aljamal.substack.com/p/golfing-aplk-in-90-lines-of-python
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">16</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 58</span>
+                </div>
+                <div class="article-title">Antigravityのスキルで、実装・レビュー・修正まで一貫してできるようになった話</div>
+                <a href="https://qiita.com/ho-rai/items/cb76efb490898c778a45" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/ho-rai/items/cb76efb490898c778a45
+                </a>
+                <div class="tags">
+                    <span class="tag">#AI駆動開発</span>
+                    <span class="tag">#Antigravity</span>
+                    <span class="tag">#Skills.md</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">17</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 58</span>
+                </div>
+                <div class="article-title">Binary fuse filters: Fast and smaller than xor filters (2022)</div>
+                <a href="https://arxiv.org/abs/2201.01174" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://arxiv.org/abs/2201.01174
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">18</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 43</span>
+                </div>
+                <div class="article-title">【Claude Code】Claude CodeがOllamaと連携できるようになったらしい</div>
+                <a href="https://qiita.com/ryu-ki/items/eed90901fdd044ce7f40" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/ryu-ki/items/eed90901fdd044ce7f40
+                </a>
+                <div class="tags">
+                    <span class="tag">#初心者</span>
+                    <span class="tag">#やってみた</span>
+                    <span class="tag">#ollama</span>
+                    <span class="tag">#ClaudeCode</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">19</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 43</span>
+                </div>
+                <div class="article-title">Copilotは果たしてセキュアなのか～管理者目線・ユーザー目線からまとめてみた～</div>
+                <a href="https://qiita.com/sadabon444/items/9a2e5c163b46d81e1f62" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/sadabon444/items/9a2e5c163b46d81e1f62
+                </a>
+                <div class="tags">
+                    <span class="tag">#Microsoft365</span>
+                    <span class="tag">#生成AI</span>
+                    <span class="tag">#なんでもCopilot</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">20</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 40</span>
+                </div>
+                <div class="article-title">Threat actors expand abuse of Microsoft Visual Studio Code</div>
+                <a href="https://www.jamf.com/blog/threat-actors-expand-abuse-of-visual-studio-code/" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://www.jamf.com/blog/threat-actors-expand-abuse-of-visual-studio-code/
+                </a>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">21</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 26</span>
+                </div>
+                <div class="article-title">自然言語からSQLは魔法ではない</div>
+                <a href="https://qiita.com/engchina/items/3795769451ab003b6ee7" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/engchina/items/3795769451ab003b6ee7
+                </a>
+                <div class="tags">
+                    <span class="tag">#NL2SQL</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">22</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 23</span>
+                </div>
+                <div class="article-title">Let's Encrypt、IPアドレス証明書が一般提供開始 - RFC 8738準拠の6日間証明書</div>
+                <a href="https://qiita.com/satokan3/items/791c78879e690b7c8cd2" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/satokan3/items/791c78879e690b7c8cd2
+                </a>
+                <div class="tags">
+                    <span class="tag">#Security</span>
+                    <span class="tag">#pki</span>
+                    <span class="tag">#TLS</span>
+                    <span class="tag">#acme</span>
+                    <span class="tag">#Let’sEncrypt</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">23</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 20</span>
+                </div>
+                <div class="article-title">VS Code開発効率を最大化するキーボード操作術【Mac編】</div>
+                <a href="https://qiita.com/Yamashita_Sosuke/items/0800689e72d30fb554d7" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/Yamashita_Sosuke/items/0800689e72d30fb554d7
+                </a>
+                <div class="tags">
+                    <span class="tag">#Mac</span>
+                    <span class="tag">#ショートカット</span>
+                    <span class="tag">#効率化</span>
+                    <span class="tag">#VSCode</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">24</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 17</span>
+                </div>
+                <div class="article-title">Google AI Proで使い倒すAntigravity開発ノウハウ：モデルとモードの最適解</div>
+                <a href="https://qiita.com/ryosukehayashi/items/ad6e67d7d2b261a3b39f" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/ryosukehayashi/items/ad6e67d7d2b261a3b39f
+                </a>
+                <div class="tags">
+                    <span class="tag">##生産性向上</span>
+                    <span class="tag">#Claude</span>
+                    <span class="tag">#AI駆動開発</span>
+                    <span class="tag">##GoogleAI</span>
+                    <span class="tag">#Antigravity</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">25</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 16</span>
+                </div>
+                <div class="article-title">個人開発のAIアプリをServerless化したら月額$7で運用できた件</div>
+                <a href="https://qiita.com/JaminL/items/3f76045c4b7696744fb3" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/JaminL/items/3f76045c4b7696744fb3
+                </a>
+                <div class="tags">
+                    <span class="tag">#TypeScript</span>
+                    <span class="tag">#AI</span>
+                    <span class="tag">#serverless</span>
+                    <span class="tag">#個人開発</span>
+                    <span class="tag">#CICD</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">26</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 15</span>
+                </div>
+                <div class="article-title">【Claude Code】非エンジニアが1行もコードを書かずにAI搭載の「画像トリミングツール」を作った話</div>
+                <a href="https://qiita.com/ot12/items/06015037ea758b518c6d" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/ot12/items/06015037ea758b518c6d
+                </a>
+                <div class="tags">
+                    <span class="tag">#ポエム</span>
+                    <span class="tag">#個人開発</span>
+                    <span class="tag">#生成AI</span>
+                    <span class="tag">#ClaudeCode</span>
+                    <span class="tag">#FindyTeamPlus_AI_2025</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">27</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 15</span>
+                </div>
+                <div class="article-title">サイバー攻撃の高度化と、企業に求められるセキュリティ意識</div>
+                <a href="https://qiita.com/ninomono/items/042e1fdb7522289d362f" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/ninomono/items/042e1fdb7522289d362f
+                </a>
+                <div class="tags">
+                    <span class="tag">#Security</span>
+                    <span class="tag">#サイバー攻撃</span>
+                    <span class="tag">#サイバーセキュリティ</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">28</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 12</span>
+                </div>
+                <div class="article-title">自社・チームのコードレビューガイドラインを作成するウィザードアプリを作りました</div>
+                <a href="https://qiita.com/goofmint/items/ebc80c98904a43ffba74" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/goofmint/items/ebc80c98904a43ffba74
+                </a>
+                <div class="tags">
+                    <span class="tag">#コードレビュー</span>
+                    <span class="tag">#個人開発</span>
+                    <span class="tag">#CodeRabbit</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">29</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #55c500;">Qiita</span>
+                    <span class="score">❤️ 12</span>
+                </div>
+                <div class="article-title">VSCode における Markdown カスタマイズ備忘録</div>
+                <a href="https://qiita.com/Common_/items/fa2f4b14cb667575c938" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://qiita.com/Common_/items/fa2f4b14cb667575c938
+                </a>
+                <div class="tags">
+                    <span class="tag">#Markdown</span>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-rank ">30</div>
+                <div class="article-header">
+                    <span class="source-badge" style="background-color: #ff6600;">Hacker News</span>
+                    <span class="score">❤️ 9</span>
+                </div>
+                <div class="article-title">Mote: An Interactive Ecosystem Simulation [video]</div>
+                <a href="https://www.youtube.com/watch?v=Hju0H3NHxVI" target="_blank" class="article-link" rel="noopener noreferrer">
+                    🔗 https://www.youtube.com/watch?v=Hju0H3NHxVI
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>総記事数: 45件 | トップ30件を表示</p>
+            <p style="margin-top: 10px;">Tech News Scraper - Powered by Playwright</p>
+        </div>
+    </div>
+</body>
+</html>

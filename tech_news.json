@@ -1,0 +1,435 @@
+{
+  "scraped_at": "2026-01-22T03:54:10.535691",
+  "total_articles": 45,
+  "articles": [
+    {
+      "title": "先輩に言われた「それ、前教えたじゃん！」。それでもあなたは悪くない。【前編】",
+      "url": "https://qiita.com/hitomin_poke/items/f5e8cb0c1b2e1145e852",
+      "score": 106,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "教育",
+          "心理学",
+          "新人エンジニア",
+          "認知科学",
+          "エンジニアの成長"
+        ],
+        "created_at": "2026-01-20T13:12:47+09:00"
+      }
+    },
+    {
+      "title": "個人開発のAIアプリをServerless化したら月額$7で運用できた件",
+      "url": "https://qiita.com/JaminL/items/3f76045c4b7696744fb3",
+      "score": 16,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "TypeScript",
+          "AI",
+          "serverless",
+          "個人開発",
+          "CICD"
+        ],
+        "created_at": "2026-01-20T08:34:58+09:00"
+      }
+    },
+    {
+      "title": "【Claude Code】非エンジニアが1行もコードを書かずにAI搭載の「画像トリミングツール」を作った話",
+      "url": "https://qiita.com/ot12/items/06015037ea758b518c6d",
+      "score": 15,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "ポエム",
+          "個人開発",
+          "生成AI",
+          "ClaudeCode",
+          "FindyTeamPlus_AI_2025"
+        ],
+        "created_at": "2026-01-20T06:42:58+09:00"
+      }
+    },
+    {
+      "title": "VS Code開発効率を最大化するキーボード操作術【Mac編】",
+      "url": "https://qiita.com/Yamashita_Sosuke/items/0800689e72d30fb554d7",
+      "score": 20,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "Mac",
+          "ショートカット",
+          "効率化",
+          "VSCode"
+        ],
+        "created_at": "2026-01-19T17:36:39+09:00"
+      }
+    },
+    {
+      "title": "自社・チームのコードレビューガイドラインを作成するウィザードアプリを作りました",
+      "url": "https://qiita.com/goofmint/items/ebc80c98904a43ffba74",
+      "score": 12,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "コードレビュー",
+          "個人開発",
+          "CodeRabbit"
+        ],
+        "created_at": "2026-01-19T11:38:44+09:00"
+      }
+    },
+    {
+      "title": "自然言語からSQLは魔法ではない",
+      "url": "https://qiita.com/engchina/items/3795769451ab003b6ee7",
+      "score": 26,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "NL2SQL"
+        ],
+        "created_at": "2026-01-19T11:08:09+09:00"
+      }
+    },
+    {
+      "title": "【Claude Code】Claude CodeがOllamaと連携できるようになったらしい",
+      "url": "https://qiita.com/ryu-ki/items/eed90901fdd044ce7f40",
+      "score": 43,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "初心者",
+          "やってみた",
+          "ollama",
+          "ClaudeCode"
+        ],
+        "created_at": "2026-01-19T08:41:06+09:00"
+      }
+    },
+    {
+      "title": "【2026年最新】Claude Code作者が実践する「超並列駆動」開発術がエンジニアの常識を破壊していた",
+      "url": "https://qiita.com/ot12/items/66e7c07c459e3bb7082d",
+      "score": 322,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "ポエム",
+          "AI",
+          "生成AI",
+          "ClaudeCode",
+          "バイブコーディング"
+        ],
+        "created_at": "2026-01-19T06:42:29+09:00"
+      }
+    },
+    {
+      "title": "『単体テストの考え方/使い方』が良すぎた",
+      "url": "https://qiita.com/ikenohotori/items/e88aabbdfa8ddd94810a",
+      "score": 97,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "単体テスト",
+          "単体テストの考え方使い方"
+        ],
+        "created_at": "2026-01-19T01:30:12+09:00"
+      }
+    },
+    {
+      "title": "Let's Encrypt、IPアドレス証明書が一般提供開始 - RFC 8738準拠の6日間証明書",
+      "url": "https://qiita.com/satokan3/items/791c78879e690b7c8cd2",
+      "score": 23,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "Security",
+          "pki",
+          "TLS",
+          "acme",
+          "Let’sEncrypt"
+        ],
+        "created_at": "2026-01-18T23:36:00+09:00"
+      }
+    },
+    {
+      "title": "Google AI Proで使い倒すAntigravity開発ノウハウ：モデルとモードの最適解",
+      "url": "https://qiita.com/ryosukehayashi/items/ad6e67d7d2b261a3b39f",
+      "score": 17,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "#生産性向上",
+          "Claude",
+          "AI駆動開発",
+          "#GoogleAI",
+          "Antigravity"
+        ],
+        "created_at": "2026-01-18T23:04:48+09:00"
+      }
+    },
+    {
+      "title": "VSCode における Markdown カスタマイズ備忘録",
+      "url": "https://qiita.com/Common_/items/fa2f4b14cb667575c938",
+      "score": 12,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "Markdown"
+        ],
+        "created_at": "2026-01-18T22:52:09+09:00"
+      }
+    },
+    {
+      "title": "Antigravityのスキルで、実装・レビュー・修正まで一貫してできるようになった話",
+      "url": "https://qiita.com/ho-rai/items/cb76efb490898c778a45",
+      "score": 58,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "AI駆動開発",
+          "Antigravity",
+          "Skills.md"
+        ],
+        "created_at": "2026-01-18T18:50:55+09:00"
+      }
+    },
+    {
+      "title": "Copilotは果たしてセキュアなのか～管理者目線・ユーザー目線からまとめてみた～",
+      "url": "https://qiita.com/sadabon444/items/9a2e5c163b46d81e1f62",
+      "score": 43,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "Microsoft365",
+          "生成AI",
+          "なんでもCopilot"
+        ],
+        "created_at": "2026-01-18T18:28:51+09:00"
+      }
+    },
+    {
+      "title": "サイバー攻撃の高度化と、企業に求められるセキュリティ意識",
+      "url": "https://qiita.com/ninomono/items/042e1fdb7522289d362f",
+      "score": 15,
+      "source": "Qiita",
+      "metadata": {
+        "tags": [
+          "Security",
+          "サイバー攻撃",
+          "サイバーセキュリティ"
+        ],
+        "created_at": "2026-01-18T16:36:54+09:00"
+      }
+    },
+    {
+      "title": "Internet voting is insecure and should not be used in public elections",
+      "url": "https://blog.citp.princeton.edu/2026/01/16/internet-voting-is-insecure-and-should-not-be-used-in-public-elections/",
+      "score": 289,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Convert potentially dangerous PDFs to safe PDFs",
+      "url": "https://github.com/freedomofpress/dangerzone",
+      "score": 110,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Binary fuse filters: Fast and smaller than xor filters (2022)",
+      "url": "https://arxiv.org/abs/2201.01174",
+      "score": 58,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Threat actors expand abuse of Microsoft Visual Studio Code",
+      "url": "https://www.jamf.com/blog/threat-actors-expand-abuse-of-visual-studio-code/",
+      "score": 40,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Show HN: ChartGPU – WebGPU-powered charting library (1M points at 60fps)",
+      "url": "https://github.com/ChartGPU/ChartGPU",
+      "score": 525,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Claude's new constitution",
+      "url": "https://www.anthropic.com/news/claude-new-constitution",
+      "score": 347,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Show HN: TerabyteDeals – Compare storage prices by $/TB",
+      "url": "https://terabytedeals.com",
+      "score": 89,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Mote: An Interactive Ecosystem Simulation [video]",
+      "url": "https://www.youtube.com/watch?v=Hju0H3NHxVI",
+      "score": 9,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Skip is now free and open source",
+      "url": "https://skip.dev/blog/skip-is-free/",
+      "score": 312,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Letting Claude play text adventures",
+      "url": "https://borretti.me/article/letting-claude-play-text-adventures",
+      "score": 86,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Golfing APL/K in 90 Lines of Python",
+      "url": "https://aljamal.substack.com/p/golfing-aplk-in-90-lines-of-python",
+      "score": 59,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Show HN: Rails UI",
+      "url": "https://railsui.com/",
+      "score": 120,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "TrustTunnel: AdGuard VPN protocol goes open-source",
+      "url": "https://adguard-vpn.com/en/blog/adguard-vpn-protocol-goes-open-source-meet-trusttunnel.html",
+      "score": 79,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Tell HN: 2 years building a kids audio app as a solo dev – lessons learned",
+      "url": "https://news.ycombinator.com/item?id=46705676",
+      "score": 60,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "Show HN: RatatuiRuby wraps Rust Ratatui as a RubyGem – TUIs with the joy of Ruby",
+      "url": "https://www.ratatui-ruby.dev/",
+      "score": 87,
+      "source": "Hacker News",
+      "metadata": {}
+    },
+    {
+      "title": "[翻訳] Anthropic ハッカソン優勝者による Claude Code 完全ガイド【基礎編】",
+      "url": "https://zenn.dev/studypocket/articles/claude-code-complete-guide",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "Claude Codeの機能が多くて混乱している人へ",
+      "url": "https://zenn.dev/kazu1/articles/b678ce44616354",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "Anthropicハッカソン優勝者のClaude Code設定集「everything-claude-code」を読み解く",
+      "url": "https://zenn.dev/ttks/articles/a54c7520f827be",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "サーバーの無いReactフレームワークFUNSTACK Static",
+      "url": "https://zenn.dev/uhyo/articles/funstack-static-first-release",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "あなたの拾ってきた野良（マーケット）Skills、セキュリティトラブルを発生させていませんか？",
+      "url": "https://zenn.dev/nuits_jp/articles/2026-01-19-risks-of-skills-marketplace",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "Leanでミレニアム懸賞金問題の物理系2問を解決したから見て欲しい",
+      "url": "https://zenn.dev/solufa/articles/frourio-universe-structure-theory",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "【C#】これからはTcpClient/UdpClientをやめてSocketを直接使おう",
+      "url": "https://zenn.dev/nuskey/articles/csharp-dont-use-tcpclient",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "2026年1月版 俺的AI駆動開発フロー&Tips",
+      "url": "https://zenn.dev/microsoft/articles/2026-01-my-aidd-flow",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "MoonBit による静的解析：簡易言語の分析から MCIL まで",
+      "url": "https://zenn.dev/moonbitlang/articles/bc477c84d9c0b2",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "2026年1月、スノーボード駆動開発に辿り着いた 〜 オレのバイブコーディング 〜",
+      "url": "https://zenn.dev/gawa/articles/my-vibe-coding-memo",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "PostgreSQLのテーブル肥大化を引き起こす4つの原因とその対処方法",
+      "url": "https://zenn.dev/shinyakato/articles/aa228aa37f2f0a",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "月当たり$5でClaudeにコードレビューしてもらおう",
+      "url": "https://zenn.dev/aprender/articles/f594269be5e838",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "AIエージェントを「自己進化」させる仕組み",
+      "url": "https://zenn.dev/knowledgesense/articles/a68f42a6a0144b",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "LEANをポータブルで使う方法（非公式）",
+      "url": "https://zenn.dev/adrastea/articles/9b20d6d04a01cf",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    },
+    {
+      "title": "【入門】いまさらRAGを自作して、検索の挙動とチューニングの勘所を「体感」する",
+      "url": "https://zenn.dev/sakagi/articles/3e0348dc4265dc",
+      "score": 0,
+      "source": "Zenn",
+      "metadata": {}
+    }
+  ]
+}
