@@ -1,0 +1,69 @@
+name: 📰 Tech News Scraper & Deploy
+
+on:
+  # 定期実行: 毎日 午前9時（日本時間）= 午前0時（UTC）
+  schedule:
+    - cron: '0 0 * * *'
+  
+  # 手動実行も可能
+  workflow_dispatch:
+  
+  # mainブランチへのpush時にも実行
+  push:
+    branches: [ main ]
+
+# GitHub Pagesへのデプロイ権限
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  scrape-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+      
+      - name: 📦 Install Python dependencies
+        run: |
+          pip install -r requirements.txt
+      
+      - name: 🎭 Install Playwright browsers
+        run: |
+          playwright install chromium
+          playwright install-deps chromium
+      
+      - name: 🔍 Run scraper
+        run: |
+          python3 tech_news_scraper.py
+      
+      - name: 📊 Check generated files
+        run: |
+          ls -lh tech_news.html tech_news.json
+          echo "✅ Files generated successfully"
+      
+      - name: 🚀 Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .
+          publish_branch: gh-pages
+          # デプロイするファイルを指定
+          exclude_assets: '.github,node_modules,*.py,requirements.txt,package*.json,.gitignore,GIT_SETUP.md'
+          # コミットメッセージをカスタマイズ
+          commit_message: '🤖 Auto-update: ${{ github.event.head_commit.message }}'
+          user_name: 'github-actions[bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'
+      
+      - name: 📝 Update timestamp
+        run: |
+          echo "Last updated: $(date '+%Y-%m-%d %H:%M:%S UTC')" > last_update.txt
+          cat last_update.txt

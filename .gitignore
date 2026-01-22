@@ -37,6 +37,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # 生成されたファイル
+# tech_news.json と tech_news.html は GitHub Actions で生成されるのでコミットしない
 tech_news.json
 tech_news.html
 # tech_news_preview.png は README用にコミット

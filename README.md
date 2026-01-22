@@ -2,6 +2,14 @@
 
 最近話題になっているテック記事を複数のメディアから収集し、スコア順にランキング表示するPythonプログラムです。
 
+## 🌐 ライブデモ
+
+**GitHub Pagesで公開中！**
+
+👉 **https://masaya-fujimori.github.io/tech-news-scraper/**
+
+毎日自動更新されます（午前9時 JST）
+
 ## 対応メディア
 
 1. **Hacker News** - グローバルで人気のテックニュースサイト
@@ -15,6 +23,8 @@
 - トップ10の記事を見やすく表示
 - 結果をJSONファイルに保存
 - **🌐 美しいWebページ（HTML）を自動生成**
+- **🤖 GitHub Actionsで毎日自動更新**
+- **📄 GitHub Pagesで公開**
 
 ## セットアップ
 
@@ -127,6 +137,48 @@ playwright install chromium
 ```python
 await page.goto('https://...', timeout=60000)  # 60秒に変更
 ```
+
+## 🤖 GitHub Actions（自動更新）
+
+このプロジェクトは GitHub Actions を使用して自動更新されます。
+
+### 更新スケジュール
+
+- **毎日午前9時（日本時間）** に自動実行
+- **手動実行も可能**（GitHub のActions タブから）
+- **mainブランチへのpush時**にも実行
+
+### ワークフローの内容
+
+1. 📥 リポジトリをチェックアウト
+2. 🐍 Python環境のセットアップ
+3. 🎭 Playwrightブラウザのインストール
+4. 🔍 記事スクレイピング実行
+5. 🚀 GitHub Pagesへ自動デプロイ
+
+### 手動実行方法
+
+1. GitHubリポジトリの「Actions」タブを開く
+2. 左側の「📰 Tech News Scraper & Deploy」を選択
+3. 右側の「Run workflow」ボタンをクリック
+4. 「Run workflow」を確認
+
+### デプロイ先
+
+生成されたHTMLは `gh-pages` ブランチにデプロイされ、GitHub Pagesで公開されます。
+
+## 🌐 GitHub Pages セットアップ
+
+### 初回設定（必須）
+
+1. GitHubリポジトリの「Settings」タブを開く
+2. 左側のメニューから「Pages」を選択
+3. 「Source」で **「Deploy from a branch」** を選択
+4. 「Branch」で **`gh-pages`** ブランチと **`/ (root)`** を選択
+5. 「Save」をクリック
+
+数分後、以下のURLでアクセス可能になります：
+**https://masaya-fujimori.github.io/tech-news-scraper/**
 
 ## ライセンス
 
